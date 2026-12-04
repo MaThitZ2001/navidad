@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deseos de Navidad · Lina y Mateo</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%27.9em%27 font-size=%2790%27>🎄</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,500&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pino:#12372a; --pino2:#1c4d3a; --baya:#b3202f; --oro:#e6b94f;
+  --nieve:#fbf8f3; --tinta:#1d2b24; --lina:#b3202f; --mateo:#1f6b4f;
+  --serif:"Fraunces",Georgia,serif; --sans:"Nunito",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+body{font-family:var(--sans);color:var(--nieve);background:var(--pino);min-height:100vh;
+  background-image:radial-gradient(circle at 50% -10%,var(--pino2),var(--pino) 60%);line-height:1.5}
+#nieve{position:fixed;inset:0;pointer-events:none;z-index:0}
+main{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:2.5rem 1.2rem 4rem}
+header{text-align:center;margin-bottom:2rem}
+h1{font-family:var(--serif);font-weight:800;font-size:clamp(2.2rem,7vw,4rem);line-height:1.05;color:var(--nieve)}
+h1 em{font-style:italic;font-weight:500;color:var(--oro)}
+header p{margin-top:.8rem;opacity:.85;max-width:44ch;margin-inline:auto}
+.luces{display:flex;justify-content:center;gap:clamp(.6rem,3vw,1.4rem);margin-bottom:1.2rem}
+.luces i{width:12px;height:12px;border-radius:50%;background:var(--oro);box-shadow:0 0 12px 3px rgba(230,185,79,.6);animation:parpadeo 2.4s infinite}
+.luces i:nth-child(3n+2){background:#ef6b6b;box-shadow:0 0 12px 3px rgba(239,107,107,.6);animation-delay:.8s}
+.luces i:nth-child(3n){background:#8fd6a8;box-shadow:0 0 12px 3px rgba(143,214,168,.55);animation-delay:1.6s}
+@keyframes parpadeo{50%{opacity:.35}}
+form{background:var(--nieve);color:var(--tinta);border-radius:14px;padding:1.3rem;display:grid;gap:.9rem;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.quien{display:flex;gap:.6rem}
+.quien label{flex:1;position:relative}
+.quien input{position:absolute;opacity:0}
+.quien span{display:block;text-align:center;padding:.7rem;border:2px solid #d9d2c5;border-radius:10px;font-weight:700;cursor:pointer;transition:.15s}
+.quien input:checked+span{color:#fff;border-color:transparent}
+.quien label:nth-child(1) input:checked+span{background:var(--lina)}
+.quien label:nth-child(2) input:checked+span{background:var(--mateo)}
+.quien input:focus-visible+span{outline:3px solid var(--oro);outline-offset:2px}
+.campo{display:grid;gap:.3rem;font-weight:700;font-size:.92rem}
+.campo small{font-weight:400;opacity:.65}
+input[type=text]{font:inherit;padding:.7rem .8rem;border:2px solid #d9d2c5;border-radius:10px;background:#fff;color:var(--tinta);width:100%}
+input[type=text]:focus-visible{outline:3px solid var(--oro);border-color:var(--oro)}
+button.enviar{font:inherit;font-weight:800;padding:.85rem;border:0;border-radius:10px;background:var(--baya);color:#fff;cursor:pointer;transition:transform .12s,background .12s}
+button.enviar:hover{background:#9a1a28}button.enviar:active{transform:scale(.98)}
+button.enviar:disabled{opacity:.6;cursor:wait}
+#msg{min-height:1.2em;font-size:.9rem;font-weight:700}
+.filtros{display:flex;gap:.5rem;margin:2.2rem 0 1.2rem;flex-wrap:wrap;align-items:center}
+.filtros h2{font-family:var(--serif);font-size:1.6rem;margin-right:auto}
+.filtros button{font:inherit;font-weight:700;font-size:.88rem;padding:.4rem .9rem;border-radius:99px;border:2px solid rgba(251,248,243,.4);background:transparent;color:var(--nieve);cursor:pointer}
+.filtros button[aria-pressed=true]{background:var(--oro);border-color:var(--oro);color:var(--tinta)}
+#lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.6rem 1.1rem}
+.tag{position:relative;background:var(--nieve);color:var(--tinta);padding:1.7rem 1rem 1rem;border-radius:6px 6px 12px 12px;
+  clip-path:polygon(0 18px,18px 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%);box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.tag::before{content:"";position:absolute;top:9px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--pino);}
+.tag .quien-t{font-weight:800;font-size:.85rem;color:#fff;display:inline-block;padding:.15rem .6rem;border-radius:99px}
+.tag.Lina .quien-t{background:var(--lina)}.tag.Mateo .quien-t{background:var(--mateo)}
+.tag h3{font-family:var(--serif);font-size:1.25rem;margin:.6rem 0 .2rem;line-height:1.2;overflow-wrap:anywhere}
+.tag p{font-size:.9rem;opacity:.75;overflow-wrap:anywhere}
+.tag .acciones{display:flex;gap:.5rem;margin-top:.8rem}
+.tag .acciones button{font:inherit;font-size:.8rem;font-weight:700;padding:.3rem .7rem;border-radius:8px;border:2px solid #d9d2c5;background:#fff;cursor:pointer;color:var(--tinta)}
+.tag .acciones button:hover{border-color:var(--oro)}
+.tag.regalado h3{text-decoration:line-through;opacity:.5}
+.tag.regalado{background:#e6efe9}
+.vacio{grid-column:1/-1;text-align:center;opacity:.8;padding:2rem 0}
+@media (prefers-reduced-motion:reduce){.luces i{animation:none}#nieve{display:none}}
+</style>
+</head>
+<body>
+<canvas id="nieve" aria-hidden="true"></canvas>
+<main>
+  <header>
+    <div class="luces" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <h1>Deseos de Navidad de <em>Lina</em> y <em>Mateo</em></h1>
+    <p>Escribe lo que te gustaría recibir. Todos los deseos quedan en la lista de abajo para que cualquiera los vea.</p>
+  </header>
+
+  <form id="form">
+    <fieldset class="quien" style="border:0;padding:0" aria-label="¿Quién pide el deseo?">
+      <label><input type="radio" name="persona" value="Lina" checked><span>Lina</span></label>
+      <label><input type="radio" name="persona" value="Mateo"><span>Mateo</span></label>
+    </fieldset>
+    <label class="campo">Mi deseo
+      <input type="text" id="deseo" maxlength="140" placeholder="Ej: unos audífonos inalámbricos" required>
+    </label>
+    <label class="campo">Detalle <small>(opcional: talla, color, link)</small>
+      <input type="text" id="nota" maxlength="200" placeholder="Ej: color azul, talla M">
+    </label>
+    <button class="enviar" type="submit">Agregar a la lista</button>
+    <div id="msg" role="status"></div>
+  </form>
+
+  <div class="filtros" role="group" aria-label="Filtrar lista">
+    <h2>La lista</h2>
+    <button data-f="todos" aria-pressed="true">Todos</button>
+    <button data-f="Lina" aria-pressed="false">Lina</button>
+    <button data-f="Mateo" aria-pressed="false">Mateo</button>
+  </div>
+  <section id="lista" aria-live="polite"></section>
+</main>
+
+<script>
+const API = "/api/deseos";
+const $ = (s) => document.querySelector(s);
+let items = [], filtro = "todos";
+
+async function cargar() {
+  try {
+    const r = await fetch(API);
+    items = await r.json();
+  } catch { $("#lista").innerHTML = '<p class="vacio">No se pudo cargar la lista. Recarga la página.</p>'; return; }
+  pintar();
+}
+
+function pintar() {
+  const box = $("#lista");
+  box.textContent = "";
+  const vis = items.filter((i) => filtro === "todos" || i.persona === filtro);
+  if (!vis.length) {
+    const p = document.createElement("p");
+    p.className = "vacio";
+    p.textContent = "Aún no hay deseos. Agrega el primero arriba.";
+    box.append(p); return;
+  }
+  for (const i of vis) {
+    const c = document.createElement("article");
+    c.className = `tag ${i.persona}` + (i.regalado ? " regalado" : "");
+    const q = document.createElement("span"); q.className = "quien-t"; q.textContent = i.persona;
+    const h = document.createElement("h3"); h.textContent = i.deseo;
+    c.append(q, h);
+    if (i.nota) { const n = document.createElement("p"); n.textContent = i.nota; c.append(n); }
+    const a = document.createElement("div"); a.className = "acciones";
+    const b1 = document.createElement("button");
+    b1.textContent = i.regalado ? "Desmarcar" : "Ya está regalado";
+    b1.onclick = () => accion("PATCH", i.id);
+    const b2 = document.createElement("button");
+    b2.textContent = "Borrar";
+    b2.onclick = () => { if (confirm("¿Borrar este deseo?")) accion("DELETE", i.id); };
+    a.append(b1, b2); c.append(a); box.append(c);
+  }
+}
+
+async function accion(metodo, id) {
+  await fetch(`${API}?id=${encodeURIComponent(id)}`, { method: metodo });
+  cargar();
+}
+
+$("#form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const btn = e.submitter, msg = $("#msg");
+  btn.disabled = true; msg.textContent = "";
+  try {
+    const r = await fetch(API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        persona: document.querySelector("[name=persona]:checked").value,
+        deseo: $("#deseo").value, nota: $("#nota").value,
+      }),
+    });
+    if (!r.ok) throw 0;
+    $("#deseo").value = ""; $("#nota").value = "";
+    msg.style.color = "var(--mateo)"; msg.textContent = "Deseo agregado a la lista.";
+    cargar();
+  } catch { msg.style.color = "var(--baya)"; msg.textContent = "No se pudo guardar. Inténtalo de nuevo."; }
+  btn.disabled = false;
+});
+
+document.querySelectorAll(".filtros button").forEach((b) => b.onclick = () => {
+  filtro = b.dataset.f;
+  document.querySelectorAll(".filtros button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  pintar();
+});
+
+// Nieve
+(() => {
+  const cv = $("#nieve"), ctx = cv.getContext("2d");
+  let W, H, copos = [];
+  const ajustar = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; };
+  addEventListener("resize", ajustar); ajustar();
+  for (let i = 0; i < 70; i++) copos.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 2.5 + .8, v: Math.random() * .8 + .3, d: Math.random() * Math.PI * 2 });
+  (function paso() {
+    ctx.clearRect(0, 0, W, H); ctx.fillStyle = "rgba(255,255,255,.75)";
+    for (const c of copos) {
+      c.y += c.v; c.d += .01; c.x += Math.sin(c.d) * .4;
+      if (c.y > H) { c.y = -5; c.x = Math.random() * W; }
+      ctx.beginPath(); ctx.arc(c.x, c.y, c.r, 0, 7); ctx.fill();
+    }
+    requestAnimationFrame(paso);
+  })();
+})();
+
+cargar();
+setInterval(cargar, 30000);
+</script>
+</body>
+</html>
